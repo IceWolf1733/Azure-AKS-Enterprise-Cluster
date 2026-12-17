@@ -1,0 +1,13 @@
+name: "Kubernetes Manifest Validation CI"
+on:
+  push:
+    branches: [ "main" ]
+jobs:
+  validate-k8s:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Kubernetes Manifests with Kubeconform
+        uses: docker://ghcr.io/yannh/kubeconform:latest
+        with:
+          args: "-summary -strict manifests/"

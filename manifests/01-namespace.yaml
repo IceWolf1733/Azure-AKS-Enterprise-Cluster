@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: prod-media-cluster
+  labels:
+    environment: production
+    region: east-asia
